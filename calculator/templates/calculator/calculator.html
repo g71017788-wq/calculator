@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Django kalkulyator</title>
+    <style>
+        :root { color-scheme: light; font-family: Georgia, 'Times New Roman', serif; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eef1ed; color: #17221c; }
+        main { width: min(520px, calc(100% - 32px)); border: 1px solid #cbd3cb; background: #f8faf7; padding: 32px; box-shadow: 10px 10px 0 #d7ddd5; }
+        h1 { margin: 0 0 24px; font-size: 32px; }
+        form { display: grid; grid-template-columns: 1fr 112px 1fr; gap: 12px; align-items: end; }
+        label { display: grid; gap: 8px; font-size: 14px; }
+        input, select, button { width: 100%; min-height: 48px; border: 1px solid #aeb8ae; border-radius: 4px; background: white; color: #17221c; font: inherit; }
+        input, select { padding: 10px 12px; }
+        button { margin-top: 16px; grid-column: 1 / -1; border: 0; background: #1f4d36; color: white; cursor: pointer; }
+        button:hover { background: #163929; }
+        .result { margin-top: 20px; min-height: 54px; padding: 14px 16px; border-left: 4px solid #1f4d36; background: #e7ede7; font-size: 22px; }
+        .error { border-left-color: #a33a28; background: #f4e7e3; color: #7d2b1d; }
+        @media (max-width: 520px) { form { grid-template-columns: 1fr; } button { grid-column: auto; } }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Kalkulyator</h1>
+        <form method="post">
+            {% csrf_token %}
+            <label>
+                Birinchi son
+                <input type="text" name="number_a" value="{{ number_a }}" inputmode="decimal" required>
+            </label>
+            <label>
+                Amal
+                <select name="operation">
+                    <option value="add" {% if operation == 'add' %}selected{% endif %}>Qoshish</option>
+                    <option value="subtract" {% if operation == 'subtract' %}selected{% endif %}>Ayirish</option>
+                    <option value="multiply" {% if operation == 'multiply' %}selected{% endif %}>Kopaytirish</option>
+                    <option value="divide" {% if operation == 'divide' %}selected{% endif %}>Bolish</option>
+                </select>
+            </label>
+            <label>
+                Ikkinchi son
+                <input type="text" name="number_b" value="{{ number_b }}" inputmode="decimal" required>
+            </label>
+            <button type="submit">Hisoblash</button>
+        </form>
+
+        {% if error %}
+            <div class="result error">{{ error }}</div>
+        {% elif result %}
+            <div class="result"><strong>Natija:</strong> {{ result }}</div>
+        {% endif %}
+    </main>
+</body>
+</html>
